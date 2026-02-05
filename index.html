@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fragments of Thought</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#020617;
+  color:#e5e7eb;
+  line-height:1.7;
+}
+
+section{
+  min-height:100vh;
+  padding:80px 12%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+h1,h2{
+  color:#93c5fd;
+  margin-bottom:20px;
+}
+
+p{
+  max-width:700px;
+  margin-bottom:16px;
+  font-size:17px;
+}
+
+.btn{
+  margin-top:30px;
+  width:fit-content;
+  padding:12px 28px;
+  border-radius:30px;
+  background:#60a5fa;
+  color:#020617;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#3b82f6;
+  transform:translateY(-3px);
+}
+
+/* fade animation */
+.fade{
+  opacity:0;
+  transform:translateY(20px);
+  transition:1s ease;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* popup */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(2,6,23,0.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.popup-content{
+  background:#020617;
+  padding:30px;
+  border-radius:16px;
+  max-width:400px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.popup button{
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<section>
+  <h1 class="fade">Fragments of Thought</h1>
+  <p class="fade">
+    Some thoughts are too quiet to be spoken out loud.
+  </p>
+  <p class="fade">
+    They exist between pauses, unfinished sentences, and moments we don’t talk about.
+  </p>
+  <p class="fade">
+    This space is a collection of such fragments — written slowly, read gently.
+  </p>
+  <a href="#one" class="btn">Begin Reading</a>
+</section>
+
+<!-- CHAPTER ONE -->
+<section id="one">
+  <h2 class="fade">Where Everything Starts</h2>
+  <p class="fade">
+    Beginnings are rarely clear. Most of the time, we start without knowing where
+    we’re headed.
+  </p>
+  <p class="fade">
+    We learn by trying, failing, and returning to the same place with a little
+    more understanding than before.
+  </p>
+  <button class="btn" onclick="openPopup()">Pause & Reflect</button>
+</section>
+
+<!-- CHAPTER TWO -->
+<section>
+  <h2 class="fade">Learning Isn’t Linear</h2>
+  <p class="fade">
+    Learning doesn’t move in straight lines.
+  </p>
+  <p class="fade">
+    Some days make sense instantly. Others feel heavy, confusing, and slow.
+  </p>
+  <p class="fade">
+    Progress often hides inside repetition.
+  </p>
+</section>
+
+<!-- CHAPTER THREE -->
+<section>
+  <h2 class="fade">Pausing to Notice</h2>
+  <p class="fade">
+    Not everything needs an answer immediately.
+  </p>
+  <p class="fade">
+    Sometimes, understanding comes from pausing — noticing patterns, mistakes,
+    and small improvements.
+  </p>
+  <p class="fade">
+    Writing helps capture these moments before they disappear.
+  </p>
+</section>
+
+<!-- END -->
+<section>
+  <h2 class="fade">The Quiet End</h2>
+  <p class="fade">
+    This isn’t an ending.
+  </p>
+  <p class="fade">
+    It’s a reminder that growth happens quietly, often unnoticed, until one day
+    you look back and realize how far you’ve come.
+  </p>
+  <a href="#" class="btn">Read Again</a>
+</section>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <p>
+      Some thoughts need silence before they make sense.
+    </p>
+    <button class="btn" onclick="closePopup()">Continue Reading</button>
+  </div>
+</div>
+
+<script>
+const fades = document.querySelectorAll('.fade');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{ threshold:0.3 });
+
+fades.forEach(fade => observer.observe(fade));
+
+function openPopup(){
+  document.getElementById('popup').style.display='flex';
+}
+
+function closePopup(){
+  document.getElementById('popup').style.display='none';
+}
+</script>
+
+</body>
+</html>
